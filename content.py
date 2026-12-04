@@ -11,7 +11,7 @@ SITE = {'favicon': 'https://framerusercontent.com/images/ayhEQLsPvl439niPUebWqza
  'apple_icon': 'https://framerusercontent.com/images/8h4i0eIuWEljUjxLT3wSsNZF58.png',
  'social_image': 'https://framerusercontent.com/images/KjAEy6HMSsPeQZJXmbp7yAgdq8.jpg'}
 
-FOOTER = '© 2026 Jaiden Nguyen · Last updated November 2026'
+FOOTER = '© 2026 Jaiden Nguyen · Last updated December 2026'
 
 NAV = [('About', '/'),
  ('News', '/#news'),
@@ -117,6 +117,12 @@ NEWS = [{'title': 'Working full time on narb',
   'text': 'I’m working full time on narb, the startup I co-founded, building Nexus and NoTestudo.',
   'image': {'url': 'media/narb-card.webp', 'alt': 'narb’s home page: narb builds AI products people actually use.'},
   'href': 'https://narb.cc'},
+ {'title': 'Presenting Nexus at AFCEA Central Maryland',
+  'date': 'Dec 2026',
+  'text': 'Kit Kellam, Liam Kehoe and I presented Nexus, AI for classrooms with teachers in control, at the December luncheon.',
+  'image': {'url': 'media/afcea-cmd-luncheon.jpg',
+            'alt': 'Jaiden Nguyen with other student presenters and chapter members on stage at the AFCEA Central Maryland luncheon.'},
+  'href': 'https://www.linkedin.com/feed/update/urn:li:activity:7534715769260032001/'},
  {'title': 'Building StarLarp',
   'date': 'Nov 2026',
   'text': 'A new project: one AI character for every class and project, working together in one little town. Free while in beta.',
