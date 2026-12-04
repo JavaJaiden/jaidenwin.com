@@ -39,7 +39,7 @@ META = {'/': {'title': 'Jaiden Nguyen | Software and Digital Hardware',
                                 'Innovation Lab, Pfizer and Wabtec.'},
  '/my-works': {'title': 'Projects | Jaiden Nguyen',
                'description': 'Explore Jaiden Nguyen’s software and engineering projects, with product screenshots, bench photographs, and '
-                              'interactive demos.'},
+                              'test results.'},
  '/exploration': {'title': 'FPGA projects | Jaiden Nguyen',
                   'description': 'Explore recorded RTL, packet validation, GPS signal acquisition, and optical bench photographs in four '
                                  'FPGA case studies.'},
@@ -115,7 +115,7 @@ HONORS = [{'title': 'MHX Oura Ring Challenge',
 NEWS = [{'title': 'Working full time on narb',
   'date': 'Now',
   'text': 'I’m working full time on narb, the startup I co-founded, building Nexus and NoTestudo.',
-  'image': {'url': 'https://framerusercontent.com/images/9TSxyMypNgboE9qIx7KSpn9nwvk.webp', 'alt': ''},
+  'image': {'url': 'media/narb-card.webp', 'alt': 'narb’s home page: narb builds AI products people actually use.'},
   'href': 'https://narb.cc'},
  {'title': 'Building StarLarp',
   'date': 'Nov 2026',
@@ -147,7 +147,7 @@ EXPERIENCE = [{'title': 'Co-Founder · narb',
   'text': 'Working on it full time. narbl served 1M+ prompts to 6,000+ monthly users before becoming Nexus.',
   'tech': 'TypeScript · React Native · Swift · Python',
   'years': '2025 – present',
-  'image': {'url': 'https://framerusercontent.com/images/9TSxyMypNgboE9qIx7KSpn9nwvk.webp', 'alt': ''},
+  'image': {'url': 'media/narb-card.webp', 'alt': 'narb’s home page: narb builds AI products people actually use.'},
   'href': 'https://narb.cc'},
  {'title': 'Avionics Lead · SEDS@UMD',
   'text': 'Lead SATFAB avionics: motherboard, flight logger and FPGA GPS receiver fixes.',
@@ -165,7 +165,7 @@ EXPERIENCE = [{'title': 'Co-Founder · narb',
   'text': 'Built a satellite harness verification rack and an FPGA crypto converter rack.',
   'tech': 'Python · I2C · Serial · EGSE · FPGA',
   'years': '2026',
-  'image': {'url': 'https://framerusercontent.com/images/DsY7YqKOg7yX4i0OS466waT7RVU.webp', 'alt': ''},
+  'image': {'url': 'media/astranis-rack-card.webp', 'alt': 'The thermal panel test rack at Astranis.'},
   'href': 'https://www.astranis.com/'},
  {'title': 'Founding Engineer · Erinys',
   'text': 'MCP integrations for an AI law firm in Y Combinator’s Spring 2026 batch.',
@@ -222,10 +222,10 @@ CALLOUT_HOME = [('I’m working on narb full time.', {'bold': True}),
  ('.', {})]
 
 PROJECTS_PAGE = {'lead': 'Case studies across software, digital hardware and mechanical design. Filter by category or tech stack.',
- 'side': ('FPGA demos', '/exploration')}
+ 'side': ('FPGA projects', '/exploration')}
 
 FPGA_PAGE = {'title': 'FPGA projects',
- 'lead': 'Each of these has an interactive case study you can explore in the browser.',
+ 'lead': 'Each case study shows the project’s own output: testbench waveforms, source code, test runs and bench photos.',
  'side': ('All projects', '/my-works')}
 
 CONTACT_PAGE = {'text': [('Have a project, opportunity or idea in mind? The best way to reach me is ', {}),
@@ -237,6 +237,15 @@ CONTACT_PAGE = {'text': [('Have a project, opportunity or idea in mind? The best
  'links': [('LinkedIn', 'Send me a message', 'https://www.linkedin.com/in/jaidennguyen/', 'linkedin'),
            ('GitHub', 'github.com/JavaJaiden', 'https://github.com/JavaJaiden', 'github'),
            ('narb', 'What I’m building now', 'https://narb.cc', 'globe')]}
+
+# Images that replace a Framer image everywhere it appears, including the interactive sections.
+IMAGE_SWAPS = {
+    # project thumbnails drawn from the real testbench waveforms on each case study
+    'https://framerusercontent.com/images/2hlFygbamBVGtyGWjaRib6nEqvc.webp': 'media/feedguard-waveform.png',
+    'https://framerusercontent.com/images/DHegTTnaAoCqhfNNXROPp3ozes.webp': 'media/rally-waveform.png',
+    # the StarLarp banner with room above and below, so card crops keep the whole headline
+    'https://framerusercontent.com/images/EEr47NLRA1LNMO3FhK4oenohvo.png': 'media/starlarp-card.png',
+}
 
 CATEGORIES = {'software-hardware': 'Software + hardware',
  'digital-hardware': 'Digital hardware',
@@ -292,7 +301,7 @@ PROJECTS = [{'slug': 'nexus',
   'duration': '2026 · School pilot',
   'thumb': {'url': 'https://framerusercontent.com/images/VgdGf0i37FDPfgphP1i0UzLDkQ8.webp',
             'alt': 'The Nexus Work check teacher view for a sample biology class.'},
-  'cover': {'url': 'https://framerusercontent.com/images/NuzNiynddut6je8qKQdSRRS4eF4.webp',
+  'cover': {'url': 'media/nexus-hero.webp',
             'alt': 'Two real Nexus demo screens showing the teacher’s assignment overview and the writing replay.'},
   'has_mockup': False,
   'preview': 'https://trynexus.cc/nexus/demo',

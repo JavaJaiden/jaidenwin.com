@@ -149,3 +149,13 @@ h1.site-title a{color:inherit;text-decoration:none}
 .contact-card small{font:400 14px/1.4 var(--sans);color:var(--muted)}
 .contact-card .go{color:var(--subtle);font-size:15px}
 @media (max-width:809.98px){.contact-links{grid-template-columns:1fr;gap:12px}}
+/* fixes on top of the carried-over section styles */
+.content .eng-work.eng-work .pl-ba strong.was{white-space:normal}
+@media (max-width:640px){
+  .content .eng-work.eng-work .pl-ba{grid-template-columns:minmax(0,1fr)}
+  .content .eng-work.eng-work .pl-arrow{display:none}
+  .content .eng-work.eng-work .pl-flow{grid-template-columns:minmax(0,1fr)}
+  .content .eng-work.eng-work .pl-flow li::after{display:none}
+}
+/* the 2025 Northrop Grumman photo is only 800x600: show all of it instead of stretching a crop */
+.content .eng-work .archive-photo img[src*="5O8SKmtMeUhyH8BEHV25ZlmJGU"]{object-fit:contain!important;background:#f3f3f3}

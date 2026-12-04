@@ -77,13 +77,22 @@ def save_image(src_path, base):
         else:
             shutil.copy(src_path, dst)
         stem = base.rsplit(".", 1)[0]
-        th = Image.open(dst); th.thumbnail((640, 640), Image.LANCZOS)
+        # thumbnails keep at least 640 px on the short side, enough for tiles and cards on 2x screens
+        th = Image.open(dst); s = 640 / min(th.size)
+        if s < 1:
+            th = th.resize((round(th.width * s), round(th.height * s)), Image.LANCZOS)
         thp = os.path.join(out, "assets", "img", stem + "-thumb." + ext)
         th.save(thp, quality=84) if ext != "png" else th.save(thp)
     except Exception:
         shutil.copy(src_path, dst)
 
+SWAPS = getattr(C, "IMAGE_SWAPS", {})
 for u in sorted(urls):
+    if u in SWAPS:  # a repo image stands in for this Framer image everywhere
+        base = os.path.basename(SWAPS[u])
+        save_image(os.path.join(ROOT, SWAPS[u]), base)
+        local[u] = BP + "/assets/img/" + base
+        continue
     if u.startswith("media/"):
         base = os.path.basename(u)
         if base.rsplit(".", 1)[-1].lower() in ("pdf", "mp4", "dxf"):
@@ -314,7 +323,8 @@ for p in C.PROJECTS:
     foot = f'<div class="hfoot"><span class="tlabel">Tech Stack</span>{tags}</div>' if tags else ""
     text = " ".join([p["title"], p["summary"], cats.get(p["category"], ""), " ".join(tech.get(t, "") for t in p["tech"])]).lower()
     url = f"/project/{p['slug']}"
-    prev = f'<a {a_attrs(p["preview"], "btn secondary")}>Project preview <span aria-hidden="true">↗</span></a>' if p.get("preview") else ""
+    arrow = "↗" if is_external(p.get("preview")) else "→"
+    prev = f'<a {a_attrs(p["preview"], "btn secondary")}>Project preview <span aria-hidden="true">{arrow}</span></a>' if p.get("preview") else ""
     cards.append(f"""<article class="hcard" data-cat="{esc(p['category'] or '')}" data-tech="{esc(' '.join(p['tech']))}" data-text="{esc(text)}">
 <div class="hhead"><span>{esc(cats.get(p['category'], ''))}</span><span>{esc(p['duration'])}</span></div>
 <div class="hbody"><a class="himg" {a_attrs(url)}>{img_tag(p['thumb'], '')}</a>
@@ -325,7 +335,7 @@ topts = "".join(f'<option value="{esc(k)}">{esc(v)}</option>' for k, v in sorted
 filters = f"""<div class="filters" role="search"><label>Project Category<select id="f-cat"><option value="">All</option>{copts}</select></label>
 <label>Tech Stack<select id="f-tech"><option value="">All</option>{topts}</select></label>
 <label class="search">Find a case study<input id="f-q" type="search" placeholder="Search titles, tools, or topics"></label></div>
-<p class="finder-link"><a {a_attrs("/exploration")}>Browse the FPGA demos →</a></p>"""
+<p class="finder-link"><a {a_attrs("/exploration")}>Browse the FPGA projects →</a></p>"""
 script = """<script>
 (()=>{const c=document.getElementById('f-cat'),t=document.getElementById('f-tech'),q=document.getElementById('f-q');if(!c)return;
 const cards=[...document.querySelectorAll('.hcard')],empty=document.querySelector('.empty');
