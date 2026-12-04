@@ -366,7 +366,10 @@ for p in C.PROJECTS:
 
 # ------------------------------------------------------------------ contact and 404
 page("/contact/", M["/contact"]["title"], M["/contact"]["description"],
-     f'<div class="block">{head_block("h1", "Contact")}<div class="body"><p>{runs_html(C.CONTACT_PAGE["text"])}</p></div></div>', current="Contact")
+     f'<div class="block">{head_block("h1", "Contact")}<div class="body"><p>{runs_html(C.CONTACT_PAGE["text"])}</p></div>'
+     + ('<div class="contact-links">' + "".join(f'<a {a_attrs(h, "contact-card")}>{icon(k)}<span><b>{esc(ti)}</b><small>{esc(sub)}</small></span>'
+                                                f'<span class="go" aria-hidden="true">↗</span></a>' for ti, sub, h, k in C.CONTACT_PAGE.get("links", [])) + "</div>")
+     + "</div>", current="Contact")
 page("/404.html", "Page not found | " + C.NAME, "Page not found.",
      '<div class="notfound"><h1>Page not found</h1><p class="lead">That page doesn’t exist. <a href="/">Go to the home page</a>.</p></div>')
 

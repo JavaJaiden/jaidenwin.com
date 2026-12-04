@@ -232,7 +232,11 @@ CONTACT_PAGE = {'text': [('Have a project, opportunity or idea in mind? The best
           ('LinkedIn', {'link': 'https://www.linkedin.com/in/jaidennguyen/'}),
           ('. My code is on ', {}),
           ('GitHub', {'link': 'https://github.com/JavaJaiden'}),
-          ('.', {})]}
+          ('.', {})],
+ # contact options shown as cards under the text: (title, line under it, link, icon)
+ 'links': [('LinkedIn', 'Send me a message', 'https://www.linkedin.com/in/jaidennguyen/', 'linkedin'),
+           ('GitHub', 'github.com/JavaJaiden', 'https://github.com/JavaJaiden', 'github'),
+           ('narb', 'What I’m building now', 'https://narb.cc', 'globe')]}
 
 CATEGORIES = {'software-hardware': 'Software + hardware',
  'digital-hardware': 'Digital hardware',

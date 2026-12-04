@@ -139,3 +139,13 @@ a{color:inherit}
 .finder-link a{color:var(--accent);text-underline-offset:3px}
 h1.site-title{margin:0}
 h1.site-title a{color:inherit;text-decoration:none}
+/* contact options */
+.contact-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.contact-card{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--surface);border:1px solid var(--card-border);border-radius:12px;color:inherit;text-decoration:none;transition:transform .25s cubic-bezier(.44,0,.56,1),box-shadow .25s cubic-bezier(.44,0,.56,1)}
+.contact-card:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.contact-card svg{flex:none;width:22px;height:22px;color:var(--accent)}
+.contact-card span:not(.go){display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.contact-card b{font:700 16px/1.3 var(--sans);color:var(--heading)}
+.contact-card small{font:400 14px/1.4 var(--sans);color:var(--muted)}
+.contact-card .go{color:var(--subtle);font-size:15px}
+@media (max-width:809.98px){.contact-links{grid-template-columns:1fr;gap:12px}}
