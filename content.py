@@ -110,12 +110,7 @@ HONORS = [{'title': 'MHX Oura Ring Challenge',
   'icon': 'Award',
   'year': None}]
 
-NEWS = [{'title': 'Working full time on narb',
-  'date': 'Now',
-  'text': 'I’m building Nexus, NoTestudo and StarLarp at narb, the startup I co-founded.',
-  'image': {'url': 'media/narb-card.webp', 'alt': 'narb’s home page: narb builds AI products people actually use.'},
-  'href': 'https://narb.cc'},
- {'title': 'Jabing, our web studio',
+NEWS = [{'title': 'Jabing, our web studio',
   'date': 'Dec 2026',
   'text': 'Our team at narb started Jabing to build and maintain websites for local businesses, nonprofits and startups. We’ve put desktop and mobile previews of ten sites in one place.',
   'image': {'url': 'media/jabing-card.webp', 'alt': 'Jabing’s home page with the headline “Better websites for local business.”'},
