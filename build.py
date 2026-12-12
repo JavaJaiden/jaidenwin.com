@@ -172,6 +172,7 @@ def esbuild(entry, outfile, node):
     a = [os.path.join(NODE_MODULES, ".bin", "esbuild") if os.path.exists(os.path.join(NODE_MODULES, ".bin", "esbuild")) else "esbuild",
          entry, "--bundle", "--outfile=" + outfile, "--alias:framer=./stub-framer.js",
          "--alias:react=" + os.path.join(NODE_MODULES, "react"), "--alias:react-dom=" + os.path.join(NODE_MODULES, "react-dom"),
+         "--jsx-factory=siteElement", "--inject:../code/words.js",
          "--loader:.tsx=tsx", "--jsx=transform", '--define:process.env.NODE_ENV="production"', "--log-level=warning"]
     a += ["--platform=node", "--format=cjs"] if node else ["--minify", "--format=iife", "--target=es2019"]
     subprocess.run(a, cwd=work, check=True, env={**os.environ, "NODE_PATH": NODE_MODULES})
@@ -382,6 +383,25 @@ page("/contact/", M["/contact"]["title"], M["/contact"]["description"],
      + "</div>", current="Contact")
 page("/404.html", "Page not found | " + C.NAME, "Page not found.",
      '<div class="notfound"><h1>Page not found</h1><p class="lead">That page doesn’t exist. <a href="/">Go to the home page</a>.</p></div>')
+
+# ------------------------------------------------------------------ keep words whole
+def keep_words_whole(doc):
+    """Wrap hyphenated words (and en-dash pairs like Maryland–UCLA) in page text in <span class="nw">, so a line never
+    ends partway through one. Runs before the React sections are filled in, so their markup stays exactly as rendered."""
+    start = doc.index(">", doc.index("<body")) + 1
+    parts = re.split(r"(<[^>]+>)", doc[start:])
+    skip = 0
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            tag = re.match(r"</?\s*([a-zA-Z0-9]+)", part)
+            if tag and tag.group(1).lower() in ("script", "style", "textarea", "svg", "title", "pre", "code"):
+                skip += -1 if part.startswith("</") else (0 if part.endswith("/>") else 1)
+        elif not skip and ("-" in part or "\u2013" in part):
+            parts[i] = re.sub(r"(?<![\w&#-])(\w+(?:[-\u2013]\w+)+[,.;:)]?)(?![\w-])", r'<span class="nw">\1</span>', part)
+    return doc[:start] + "".join(parts)
+
+
+pages = [(path, keep_words_whole(doc)) for path, doc in pages]
 
 # ------------------------------------------------------------------ render the React sections, then write
 jf, rf = os.path.join(work, "jobs.json"), os.path.join(work, "rendered.json")

@@ -73,8 +73,10 @@ a{color:inherit}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .pcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--card-border);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s cubic-bezier(.44,0,.56,1),box-shadow .25s cubic-bezier(.44,0,.56,1)}
 .pcard:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.15)}
-.pcard .pimg{width:100%;height:224px;object-fit:cover;background:#f2f2f2}
-.pcard .pinfo{display:flex;flex-direction:column;gap:6px;padding:14px 16px 18px}
+.pcard .pimg{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#f2f2f2}
+.pcard .pimg[src*="starlarp-card"]{background:#f4e6da}
+.pcard .pinfo{flex:1;display:flex;flex-direction:column;gap:6px;padding:14px 16px 18px}
+.pcard .tech{margin-top:auto;padding-top:4px}
 .pcard h3{margin:0;font:700 16px/1.35 var(--sans);color:var(--heading)}
 
 /* projects page */
@@ -87,7 +89,7 @@ a{color:inherit}
 .hhead{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;background:#fafafa;border-bottom:1px solid #1f1f1f;font:400 12px/1.5 var(--sans);letter-spacing:-.04em;color:rgba(31,31,31,.6)}
 .hbody{display:flex;min-height:224px;border-bottom:1px solid #1f1f1f}
 .himg{width:40.4%;flex:none;display:block;background:#f2f2f2}
-.himg img{width:100%;height:100%;object-fit:cover}
+.himg img{width:100%;height:100%;object-fit:contain}
 .hinfo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:18px}
 .hinfo a{text-decoration:none;color:inherit}
 .hinfo h3{margin:0 0 8px;font:400 18px/1.3 var(--sans);letter-spacing:-.02em;color:#1f1f1f}
@@ -159,3 +161,6 @@ h1.site-title a{color:inherit;text-decoration:none}
 }
 /* the 2025 Northrop Grumman photo is only 800x600: show all of it instead of stretching a crop */
 .content .eng-work .archive-photo img[src*="5O8SKmtMeUhyH8BEHV25ZlmJGU"]{object-fit:contain!important;background:#f3f3f3}
+
+/* Hyphenated words stay on one line (the build wraps them in .nw). */
+.content span.nw { all: unset !important; white-space: nowrap !important; }

@@ -214,8 +214,8 @@ const themeCSS=`
 
 .eng-work.eng-work .site-link .job-photo{position:relative;display:block;cursor:pointer}
 .eng-work.eng-work .site-link .photo-frame img{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s ease}
-.eng-work.eng-work .site-link .job-photo:hover .photo-frame img{transform:scale(1.015);filter:brightness(1.05)}
-.eng-work.eng-work .site-cta{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#fcfcfce6;border:1px solid #dcdcdc;color:#262626;font:600 13.5px/1 "Source Sans 3",Geist,Inter,Arial,sans-serif;backdrop-filter:blur(6px);transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.eng-work.eng-work .site-link .job-photo:hover .photo-frame img{filter:brightness(1.05)}
+.eng-work.eng-work .site-cta{position:absolute;right:14px;top:14%;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#fcfcfce6;border:1px solid #dcdcdc;color:#262626;font:600 13.5px/1 "Source Sans 3",Geist,Inter,Arial,sans-serif;backdrop-filter:blur(6px);transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 .eng-work.eng-work .site-cta b{font-weight:600;color:#357edd;transition:color .2s ease}
 .eng-work.eng-work .site-link .job-photo:hover .site-cta,.eng-work.eng-work .site-link .job-photo:focus-visible .site-cta{background:#357edd;border-color:#357edd;color:#fdfdfd}
 .eng-work.eng-work .site-link .job-photo:hover .site-cta b{color:#fdfdfd}
@@ -446,7 +446,7 @@ function JobGraphic({kind,open,ready}:{kind:string;ready:boolean;open:(e:React.M
  if(kind==="signal")return <SignalPlate/>
  if(kind==="research-flow")return <SignalWorkflow/>
  if(kind==="channels")return <RackCoverage/>
- if(kind==="narb-site"){const site=pictures[kind];return <figure className="job-visual archive-photo site-link" data-asset={kind}>
+ if(kind==="narb-site"){const site=pictures[kind];return <figure className="job-visual archive-photo screen-photo site-link" data-asset={kind}>
   <a className="job-photo" href="https://narb.cc" target="_blank" rel="noreferrer" aria-label="Visit narb.cc in a new tab"><span className="photo-frame"><img loading="lazy" decoding="async" src={scale(site.url,1600)} alt={site.alt}/></span><span className="site-cta">Visit narb.cc <b aria-hidden="true">↗</b></span></a>
   <figcaption>narb.cc · Our company site. Click the screenshot to open it.</figcaption></figure>}
  const p=pictures[kind],heading=kind==="astranis-rack"||kind==="astranis-thermal"?undefined:mediaHeadings[kind]
@@ -775,6 +775,8 @@ const exhibitCSS = `
 .exhibit .photo-frame,.exhibit .photo-frame img{display:block;width:100%;height:100%;min-width:0;min-height:0}
 .eng-work .deep .archive-photo .job-photo img{object-fit:cover;object-position:50% 44%}
 .eng-work .deep .screen-photo .job-photo img{object-fit:contain}
+.eng-work .deep .exhibit .site-link .job-photo{height:auto;aspect-ratio:16/10}
+.eng-work .thumb-shelf .tile-image:is([data-kind="narb-site"],[data-kind="erinys-home"]) img{object-fit:contain}
 .eng-work .deep .exhibit .archive-photo figcaption{margin:0;padding:10px var(--pad);font:450 12px/1.45 var(--sans);border-top:1px solid #e9e9e9;color:#373737}
 .exhibit .photo-expand{position:absolute;bottom:12px;right:12px;background:#fbfbfbdb;border:1px solid #737373;color:#1f1f1f;font:600 22px/1 var(--sans);padding:4px 7px;border-radius:2px}
 .eng-work .deep .exhibit .photo-spread .job-photo{display:grid;grid-template-columns:1fr 1.24fr;align-items:stretch;background:#fafafa;text-decoration:none}
@@ -1054,7 +1056,7 @@ const avCSS=`
 .eng-work .av-wave .av-n{font:500 12.5px 'Cascadia Mono',ui-monospace,monospace;fill:#3b3b3b}
 .eng-work .av-wave .av-v{font:600 11.5px 'Cascadia Mono',ui-monospace,monospace;fill:#262626}
 .eng-work .av-wave .av-t{font:500 11.5px 'Cascadia Mono',ui-monospace,monospace;fill:#7e7e7e}
-.eng-work .av-term{margin:0;padding:14px 16px;font:400 12.5px/1.7 'Cascadia Mono',ui-monospace,monospace;color:#5f5f5f;white-space:pre-wrap;word-break:break-word;background:#fdfdfd}
+.eng-work .av-term{margin:0;padding:14px 16px;font:400 12.5px/1.7 'Cascadia Mono',ui-monospace,monospace;color:#5f5f5f;white-space:pre-wrap;min-width:min-content;background:#fdfdfd}
 .eng-work .av-term .p{color:#357edd}.eng-work .av-term .ok{color:#357edd;font-weight:600}.eng-work .av-term .j{color:#a9a9a9}
 .eng-work .av-plot{display:block;width:100%;height:auto}
 .eng-work .av-code .d-add{background:#357edd14}.eng-work .av-code .d-add i,.eng-work .av-code .d-add>span{color:#2b6fd0}
@@ -1067,7 +1069,14 @@ const avCSS=`
 `
 function ArtifactViewer({slug}:{slug:string}){
  const set=artData.sets[slug],[tabId,setTab]=React.useState<string>(set.tabs[0].id),t=set.tabs.find((x:any)=>x.id===tabId)||set.tabs[0]
- const term=(lines:string[])=><pre className="av-term">{lines.map((l:string,i:number)=><div key={i}>{l.startsWith("$")||l.startsWith(">>>")?<><span className="p">{l.slice(0,l.startsWith("$")?1:3)}</span>{l.slice(l.startsWith("$")?1:3)}</>:l.startsWith("PASS")||l==="OK"?<><span className="ok">{l.split(" ")[0]}</span>{l.slice(l.split(" ")[0].length)}</>:l.startsWith("{")||l.startsWith("#")?<span className="j">{l}</span>:/^[0-9a-f]{7}\s/.test(l)?<><span className="p">{l.slice(0,7)}</span>{l.slice(7)}</>:l||" "}</div>)}</pre>
+ // Let a transcript wrap at spaces without changing the text visitors copy.
+ const tokens=(text:string)=>text.split(/(\s+)/).map((word,i)=>
+  i%2 || !word ? word : <span key={i} className="nw">{word}</span>)
+ const term=(lines:string[])=><pre className="av-term">{lines.map((line,i)=>{
+  const prefix=line.match(/^(>>>|[$]|PASS\b|OK$|[0-9a-f]{7}(?= ))/)?.[0]
+  if(prefix)return <div key={i}><span className={prefix==="PASS"||prefix==="OK"?"ok":"p"}>{prefix}</span>{tokens(line.slice(prefix.length))}</div>
+  return <div key={i} className={/^[{#]/.test(line)?"j":""}>{tokens(line||" ")}</div>
+ })}</pre>
  return <div className="av"><style>{avCSS}</style>
   <div className="av-bar"><div className="av-tabs" role="tablist" aria-label="Project artifacts">{set.tabs.map((x:any)=><button key={x.id} type="button" role="tab" aria-selected={x.id===t.id} onClick={()=>setTab(x.id)}>{x.label}</button>)}</div>
    <div className="av-file"><a href={t.link||set.repo} target="_blank" rel="noreferrer">{set.repoLabel} ↗</a></div></div>

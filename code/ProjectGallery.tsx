@@ -78,7 +78,7 @@ const media: Record<string, Screen> = {
   },
   "nx-teacher": {
     "title": "Teacher dashboard",
-    "alt": "Work check teacher view for a sample biology class, with writing evidence and follow-up labels.",
+    "alt": "Work extension teacher view for a sample biology class, with writing evidence and follow-up labels.",
     "url": "https://framerusercontent.com/images/De6Why0wypNSf5HcNs1bK3y4cg.jpg"
   },
   "nx-replay": {
@@ -190,7 +190,7 @@ export default function ProjectGallery({ project = "", style }: Props) {
         <style>{css}</style>
         <div className="section-head">
             <div><p className="context">{nt ? "Development preview · iPhone build 22 · example data" : "2026 school pilot · Sample classroom"}</p>
-                <h2>{nt ? "Inside NoTestudo" : "Inside the Work check"}</h2></div>
+                <h2>{nt ? "Inside NoTestudo" : "Inside the Work extension"}</h2></div>
             <a className="text-link" href={nt ? "https://notestudo.com/" : "https://trynexus.cc/nexus/demo"}>{nt ? "Visit NoTestudo" : "Explore the Nexus demo"} <span aria-hidden="true">↗</span></a>
         </div>
         <div className="screens">{screens.map((image,index) => <a className="screen" data-viewer-link="" aria-disabled={!ready} key={image.url} href={image.url} aria-label={"Open full-size image: "+image.title} onClick={e=>openImage(e,index)}>
